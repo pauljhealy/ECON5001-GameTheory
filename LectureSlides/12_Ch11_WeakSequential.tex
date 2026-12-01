@@ -147,11 +147,19 @@
 \end{column}
 \end{columns}
 \bsk
-Is the \textbf{strategy} $d$ strictly dominated by $c$? \ans{0.4in}{No!}\\[4pt]
-\onslide<2->{At $(b,f)$ P3 never moves: $0=0$. \ Only \textbf{weakly} dominated}
+\only<1>{$d$ is obviously a ``bad'' choice for P3.\\
+Can we say it's \textit{dominated}? In what sense?
 \bsk
-\onslide<3->{\textbf{If} P3's info set is reached: is the \textbf{action} $d$ strictly dominated by $c$? \ans[4]{0.4in}{Yes!}}\\[4pt]
-\onslide<4->{Left node: $2>0$. \ Right node: $2>0$. \ Bad for \textbf{any} belief}
+$d$ as a \uline{strategy}: ``I'll \textbf{plan} on playing $d$ if I get to that infoset'' (a plan from the outset)\\
+$d$ as an \uline{action}: ``I'm at this infoset, so \textbf{now} I'll play $d$'' (what you do when you're there)
+\bsk
+\textbf{Strictly dominated strategy:} strictly worse \uline{no matter what others play} (even after $(b,f)$)\\
+\textbf{Strictly dominated action:} strictly worse \uline{if you get to move}}
+\onslide<2->{Is the \textbf{strategy} $d$ strictly dominated by $c$? \ans{0.4in}{No!}\\[4pt]}
+\onslide<3->{At $(b,f)$ P3 never moves: $0=0$. \ As a strategy, it's only \textbf{weakly} dominated}
+\bsk
+\onslide<4->{\textbf{If} P3's info set is reached: is the \textbf{action} $d$ strictly dominated by $c$? \ans[4]{0.4in}{Yes!}}\\[4pt]
+\onslide<5->{Left node: $2>0$. \ Right node: $2>0$. \ Bad for \textbf{any} belief}
 \vspace{-0.3in}
 \end{frame}
 
@@ -168,16 +176,14 @@ An \textbf{action} is strictly dominated \textbf{at an info set} \hfill {\footno
     \item Strictly worse at \textbf{every} node in it. So worse for \textbf{any} belief
 \end{itemize}
 \bsk
-\onslide<2->{\textbf{Selten's horse:} the action $d$ is strictly dominated at P3's info set\\
-But the strategy $d$ is only weakly dominated
+\onslide<2->{We want a better solution concept that truly captures backwards induction logic
 \begin{itemize}
-    \item Why? If the info set is never reached, the action there doesn't matter
+    \item Something that rules out P3 planning on playing $d$
+    \item Why? Because it's not credible!
 \end{itemize}}
 \bsk
-\onslide<3->{\textbf{From now on:} ``the \textbf{action} $d$ is strictly dominated \textbf{at} P3's info set''\\
-\textbf{Not:} ``the strategy $d$ is strictly dominated''}
+\onslide<3->{Any strategy that plans on playing a \uline{strictly dominated action} should be ruled out!}
 \vfill
-{\footnotesize If more moves follow the info set: compare payoffs given how play continues.}
 \vspace{-0.2in}
 \end{frame}
 
@@ -192,15 +198,14 @@ Four pure NE. All are SPNE:\\[4pt]
 $(a,e,c)$ \quad $(a,f,c)$\\[2pt]
 $(b,e,c)$ \quad $(b,f,d)$
 \bsk
-SPNE only checks \textbf{subgames}
-\begin{itemize}
-    \item P3's infoset isn't a subgame
-    \item So SPNE doesn't require rationality at that infoset
-\end{itemize}
+SPNE doesn't rule out $d$ :(
 \bsk
-\onslide<2->{\textbf{Fix:} give P3 a \textbf{belief} about where they are. Check every choice against it}
+\onslide<2->{\textbf{Fix:} give P3 a \textbf{belief} about where they are.\\
+Ex: Pr(left node)=$\mu$, Pr(right node)=$1-\mu$\\
+Is $d$ optimal, given belief $\mu$? {\color{red}Never.}}
 \bsk
-\onslide<3->{Regardless of whether history $(a)$ or $(b,e)$ happened, $d$ is \textbf{never} a best reply!}
+\onslide<3->{Regardless of whether history $(a)$ or $(b,e)$ happened, $d$ is \textbf{never} a best reply!\\
+It is a strictly dominated \uline{action}}
 \end{column}
 \end{columns}
 \vspace{-0.3in}
@@ -250,7 +255,7 @@ Proper subgames? \ans{0.5in}{None} \ So $SPNE=NE$
 \bsk
 \onslide<2->{Pure NE: \ans[3]{1in}{(Out, Fight)} \quad \ans[3]{1.1in}{(Premium, Acc)}}
 \bsk
-\onslide<4->{Is (Out, Fight) reasonable? \ \textbf{It depends on what BuckyDs believes}}
+\onslide<4->{Is (Premium, Acc) reasonable? \ \textbf{It depends on what BuckyDs believes}}
 \vspace{-0.3in}
 \end{frame}
 
@@ -261,19 +266,94 @@ Proper subgames? \ans{0.5in}{None} \ So $SPNE=NE$
 \donuttree[0.78]{\node[font=\small] at ($(w2)+(-0.15,0.35)$) {$\mu$}; \node[font=\small] at ($(w3)+(0.4,0.35)$) {$1-\mu$};}
 \end{column}
 \begin{column}{0.5\textwidth}
-$\mu=$ Pr(Cart $\mid$ Cart or Premium)
+Check: is (Premium,Acc) reasonable?\\ 
+Let's create beliefs:\\
+Let $\mu=$ Pr(Cart $\mid$ Cart or Premium)
 \bsk
-Fight: \ans{1.1in}{$3\mu$}\\[6pt]
-Acc: \ \ \ans{1.1in}{$2\mu+1(1-\mu)$}
+Expected payoffs for each \uline{action}:\\[4pt]
+Acc: \ \ \ans{1.4in}{$2\mu+1(1-\mu)=1+\mu$}\\[6pt]
+Fight: \ans{1.4in}{$3\mu+0(1-\mu)=3\mu$}
 \end{column}
 \end{columns}
 \bsk
-\onslide<2->{\textbf{In words:} fight when Dodo is likely enough to be a small cart
-$$\underbrace{3\mu\vphantom{(}}_{\text{payoff from Fight}}\ \ge\ \underbrace{2\mu+1(1-\mu)}_{\text{payoff from Acc}} \quad\iff\quad \mu\ \ge\ \ans[3]{0.4in}{$\tfrac12$}$$}
+\only<2-5>{
+\onslide<2->{Acc is reasonable if
+\begin{align*}
+  \underbrace{1+\mu}_{\text{payoff from Acc}}\ \ge\ \underbrace{3\mu}_{\text{payoff from Fight}} \quad\iff\quad \mu\ \le\ \ans[3]{0.4in}{$\tfrac12$}  
+\end{align*}}
+\onslide<3->{What \textit{should} $\mu$ be? Remember, we're checking (Premium,Acc), so\\
+Pr(Out)=0, Pr(Cart)=0, and Pr(Premium)=1}
 \bsk
-\onslide<3->{$(Out,Fight)$ is reasonable only if $\mu\geq 1/2$}
+\onslide<4->{\textbf{Bayes Rule:} $\mu=\text{Pr(Cart | Cart or Premium)} = \frac{\text{Pr(Cart)}}{\text{Pr(Cart)+Pr(Premium)}}=\frac{0}{0+1}=0$}\onslide<5->{$\ \leq \tfrac12\ \checkmark$}
+}
+\only<6>{\textbf{Last step:} Check P1: Is Premium a best reply to Acc?? Out: 0, Cart: 1, Premium: 3. $\checkmark$
 \bsk
-\onslide<4->{Is there any reason to have $\mu\geq 1/2$ if Pr(Out)=1??? Is there any reason \textbf{not to}???}
+\textbf{Conclusion:}\\[6pt]
+Strategies (Premium,Acc) are both optimal, given belief $\mu=0$, and\\[4pt]
+Belief $\mu=0$ is correct, given strategies (Premium,Acc)
+\bsk
+We will call ((Premium,Acc),$\mu=0$) a \textbf{Weak Sequential Equilibrium (WSE)}
+}
+\vspace{-0.3in}
+\end{frame}
+
+\begin{frame}{The Donut Truck}
+\begin{columns}[c]
+\begin{column}{0.5\textwidth}
+\centering
+\donuttree{}
+\end{column}
+\begin{column}{0.48\textwidth}
+\centering
+\begin{matrixgame}[top={Fight, Acc}, left={Out, Cart, Premium}, player names={Dodo, BuckyDs},br]
+  \payoffmatrix{0,4 & 0,4 \\ -1,3 & 1,2 \\ -2,0 & 3,1}
+\end{matrixgame}
+\end{column}
+\end{columns}
+\bsk
+Pure NE: (Out, Fight) \quad (Premium, Acc)
+\bsk
+Can (Out, Fight) also be part of a WSE? \ \textbf{Again, we need BuckyD's beliefs}
+\vspace{-0.3in}
+\end{frame}
+
+\begin{frame}{What Should BuckyDs Believe?}
+\begin{columns}[c]
+\begin{column}{0.48\textwidth}
+\centering
+\donuttree[0.78]{\node[font=\small] at ($(w2)+(-0.15,0.35)$) {$\mu$}; \node[font=\small] at ($(w3)+(0.4,0.35)$) {$1-\mu$};}
+\end{column}
+\begin{column}{0.5\textwidth}
+Check: is (Out,Fight) also reasonable?\\ 
+Create the beliefs:\\
+Let $\mu=$ Pr(Cart $\mid$ Cart or Premium)
+\bsk
+Expected payoffs for each \uline{action}:\\[4pt]
+Fight: \ans{1.4in}{$3\mu+0(1-\mu)=3\mu$}\\[6pt]
+Acc: \ \ \ans{1.4in}{$2\mu+1(1-\mu)=1+\mu$}
+\end{column}
+\end{columns}
+\bsk
+\only<2-5>{
+\onslide<2->{Fight is optimal if
+\begin{align*}
+  \underbrace{3\mu}_{\text{payoff from Fight}}\ \ge\ \underbrace{1+\mu}_{\text{payoff from Acc}} \quad\iff\quad \mu\ \ge\ \ans[3]{0.4in}{$\tfrac12$}  
+\end{align*}}
+\onslide<3->{What \textit{should} $\mu$ be? Remember, we're checking (Out,Fight), so\\
+Pr(Out)=1, Pr(Cart)=0, and Pr(Premium)=0}
+\bsk
+\onslide<4->{\textbf{Bayes Rule:} $\mu=\text{Pr(Cart | Cart or Premium)} = \frac{\text{Pr(Cart)}}{\text{Pr(Cart)+Pr(Premium)}}=\frac{0}{0+0}=$???}\onslide<5->{ uh oh!}
+}
+\only<6>{\textbf{Bayes Rule failed!} What do we do?? You can pick \textbf{any} $\mu$ that might work!!
+\bsk
+Try $\mu=1$. Then Fight is optimal ($3>2$) \textbf{and} Out is optimal ($0>-1>-2$).
+\bsk
+\textbf{Conclusion:}\\[6pt]
+Strategies (Out,Fight) are both optimal, given belief $\mu=1$, and\\[4pt]
+Belief $\mu=1$ is \uline{not wrong}, given strategies (Out,Fight)
+\bsk
+We will say that ((Out,Fight),$\mu=1$) is \textbf{also} a Weak Sequential Equilibrium (WSE)
+}
 \vspace{-0.3in}
 \end{frame}
 
@@ -289,30 +369,34 @@ An \textbf{assessment} $(\sigma,\mu)$ is
 $\mu$: ``if I ever got here, where would I think I am?''
 \begin{itemize}
     \item Even at information sets that $\sigma$ never reaches!
-    \item Singleton info sets: belief is 1 on that node. No need to write it.
+    \begin{itemize}
+        \item In those cases, no belief is ``wrong''
+    \end{itemize}
 \end{itemize}
 \bsk
-\textbf{Ex:} $\sigma=$ (Out, Fight), $\mu=$ (Cart: $\tfrac23$, Premium: $\tfrac13$)
+\textbf{Ex:} If $\sigma=$ (Out, Fight), then belief $\mu=$ (Cart: $\tfrac23$, Premium: $\tfrac13$) is not wrong!
 \vspace{-0.3in}
 \end{frame}
 
 \begin{frame}{Two Requirements}
-\textbf{1. Sequential rationality} (Bonanno 11.1.2)
+Assessment $(\sigma,\mu)$ is a \textbf{Weak Sequential Equilibrium (WSE)} if
+\textbf{1.} Strategies $\sigma$ satisfy \textbf{Sequential rationality} (Bonanno 11.1.2)
 \begin{itemize}
     \item At \textbf{every} info set, reached or not:
     \item Your choice maximizes expected payoff, given your beliefs $\mu$ and everyone's strategies from then on
 \end{itemize}
 \bsk
-\textbf{2. Bayesian updating} (Bonanno 11.2.2)
+\textbf{2.} Beliefs $\mu$ don't violate \textbf{Bayes' Rule} (Bonanno 11.2.2)
 \begin{itemize}
     \item \textbf{On-path}: if $\sigma$ reaches the info set with positive probability:
     \begin{itemize}
-        \item Beliefs come from $\sigma$ by Bayes' rule. No choice
+        \item Beliefs $\mu$ \textbf{must} come from $\sigma$ by Bayes' rule.
+        \item \textbf{Ex:} Dodo plays \textbf{Premium}, so BuckyDs must have $\mu=0$
     \end{itemize}
     \item \textbf{Off-path}: if $\sigma$ never reaches the info set:
     \begin{itemize}
-        \item \textbf{Any} beliefs can be used
-        \item \textbf{Ex:} Dodo plays \textbf{Out}, so BuckyD's move is off-path
+        \item \textbf{Any} beliefs can be used!
+        \item \textbf{Ex:} Dodo plays \textbf{Out}, so BuckyDs can have any belief $\mu$
     \end{itemize}
 \end{itemize}
 \vspace{-0.2in}
@@ -334,9 +418,9 @@ $\mu=P(\text{Cart}\mid\text{reached})=$ \ans{1.2in}{$\dfrac{1/10}{1/10+4/10}=\df
 \end{columns}
 \bsk
 \onslide<3->{If Dodo plays \textbf{Out} for sure: info set never reached (off-path)\\
-$\Rightarrow$ Bayes' rule says nothing ($\tfrac{0}{0}$). Any $\mu$ allowed}
+$\Rightarrow$ Bayes' rule says nothing ($\tfrac{0}{0+0}$). Any $\mu$ allowed}
 \bsk
-\onslide<4->{We're allowed to assume $\mu\geq 1/2$, so $(Out,Fight)$ is \textbf{possible} (can't be disproven)}
+\onslide<4->{We're allowed to assume $\mu\geq 1/2$ (it's \textbf{not wrong}), so $(Out,Fight)$ can be part of a WSE}
 \vspace{-0.3in}
 \end{frame}
 
@@ -345,7 +429,7 @@ $\Rightarrow$ Bayes' rule says nothing ($\tfrac{0}{0}$). Any $\mu$ allowed}
 A \textbf{weak sequential equilibrium} (WSE) is an assessment $(\sigma,\mu)$ that satisfies
 \begin{enumerate}
     \item Sequential rationality, and
-    \item Bayesian updating at reachable information sets
+    \item Consistency with Bayes rule (never disagreeing with it)
 \end{enumerate}
 \end{block}
 \bsk
@@ -400,57 +484,63 @@ Dodo: Out optimal? \ans{0.4in}{Yes}
 \end{columns}
 \bsk
 \onslide<3->{Off-path, so \textbf{we} get to pick the belief. \textbf{Any} belief! \ Pick $\mu=1$. Fight is optimal}\\[4pt]
-\onslide<4->{\textbf{One} belief that works is enough \ $\Rightarrow$ \ (Out, Fight) with $\mu=1$ is a \textbf{real WSE}}
+\onslide<4->{\textbf{One} belief that works is enough \ $\Rightarrow$ \ (Out, Fight) with $\mu=1$ is a \textbf{real WSE}\\[4pt]}
+\onslide<5->{There can be many. (Out,Fight) with $\mu=0.70$ is \textbf{also a WSE}.\\[4pt]
+Or (Out,Fight) with \textbf{any} $\mu\geq \tfrac12$.}
 \bsk
-\onslide<5->{The threat works only if BuckyDs \textbf{believes} a surprise entrant is small}
+\onslide<5->{The threat works only if BuckyDs \textbf{truly believes} that Dodo is more likely to bring a Cart}
+\bsk
+\onslide<6->{\textbf{Remember}: WSE requires you specify \textbf{both} strategies \textbf{and} beliefs at every infoset}
 \vspace{-0.3in}
 \end{frame}
 
-\begin{frame}{Validating a Candidate WSE}
-\textbf{Candidate WSE:} a strategy profile $\sigma$ we want to test. Is it a \textbf{real WSE}?
-\bsk
-\textbf{On-path} info sets
-\begin{itemize}
-    \item Bayes' rule pins down $\mu$. No freedom
-    \item The action there must be optimal for \textbf{that} $\mu$
-\end{itemize}
-\bsk
-\textbf{Off-path} info sets
-\begin{itemize}
-    \item Bayes' rule says nothing. \textbf{We} get to pick $\mu$.
-    \item Find \textbf{one} belief that makes the action there optimal.\\That's enough to generate a WSE
-\end{itemize}
-\bsk
-\onslide<2->{\textbf{One such belief exists} \ $\Rightarrow$ \ the candidate equilibrium is validated at that info set}\\[6pt]
-\onslide<3->{\textbf{No such belief exists} \ $\Rightarrow$ \ not a WSE. \ \textbf{Ex:} an action strictly dominated at that info set}
-\vspace{-0.3in}
-\end{frame}
+% \begin{frame}{Validating a Candidate WSE}
+% \textbf{Candidate WSE:} a strategy profile $\sigma$ we want to test. Is it a \textbf{real WSE}?
+% \bsk
+% \textbf{On-path} info sets
+% \begin{itemize}
+%     \item Bayes' rule pins down $\mu$. No freedom
+%     \item The action there must be optimal for \textbf{that} $\mu$
+% \end{itemize}
+% \bsk
+% \textbf{Off-path} info sets
+% \begin{itemize}
+%     \item Bayes' rule says nothing. \textbf{We} get to pick $\mu$.
+%     \item Find \textbf{one} belief that makes the action there optimal.\\That's enough to generate a WSE
+% \end{itemize}
+% \bsk
+% \onslide<2->{\textbf{One such belief exists} \ $\Rightarrow$ \ the candidate equilibrium is validated at that info set}\\[6pt]
+% \onslide<3->{\textbf{No such belief exists} \ $\Rightarrow$ \ not a WSE. \ \textbf{Ex:} an action strictly dominated at that info set}
+% \vspace{-0.3in}
+% \end{frame}
 
 \begin{frame}{Back to Selten's Horse}
 \begin{columns}[c]
-\begin{column}{0.44\textwidth}
+\begin{column}{0.4\textwidth}
 \centering
 \scalebox{0.9}{\horse}
 \end{column}
-\begin{column}{0.55\textwidth}
-Which candidates are real WSE?
+\begin{column}{0.57\textwidth}
+{\centering Which NE can be made into WSE?}
 \bsk
 \renewcommand{\arraystretch}{1.5}
 {\small
-\begin{tabular}{|c|c|c|}
+\begin{tabular}{|c|c|c|c|}
 \hline
-NE & WSE? & Why / beliefs \\
+NE & $\mu$ & WSE? & Why? \\
 \hline
-$(a,e,c)$ & \ans{0.3in}{Yes} & \ans{1.55in}{Bayes: left node. $c$ optimal} \\
-$(a,f,c)$ & \ans{0.3in}{No} & \ans{1.55in}{At P2's node, $e$ beats $f$} \\
-$(b,e,c)$ & \ans{0.3in}{Yes} & \ans{1.55in}{Bayes: right node. $c$ optimal} \\
-$(b,f,d)$ & \ans{0.3in}{No} & \ans{1.55in}{No belief makes $d$ optimal} \\
+$(a,e,c)$ & $\mu=1$ & \ans{0.3in}{Yes} & \ans{1.55in}{$c$,$e$,$a$ optimal. $\mu=1$ correct.} \\
+$(a,f,c)$ & $\mu=1$ & \ans{0.3in}{No} & \ans{1.55in}{P2's infoset: $e$ is a BR to $c$} \\
+$(b,e,c)$ & $\mu=0$ & \ans{0.3in}{Yes} & \ans{1.55in}{$b\sim a$,$e$,$c$ optimal. $\mu=0\ \checkmark$} \\
+$(b,f,d)$ & $\mu=$any & \ans{0.3in}{No} & \ans{1.55in}{No $\mu$ would make $d$ optimal} \\
 \hline
 \end{tabular}}
 \end{column}
 \end{columns}
 \bsk
-\onslide<2->{$(b,f,d)$: P3's info set is off-path, so we may pick any belief. But the \textbf{action} $d$ is strictly dominated \textbf{at} that info set. Nothing works}
+\onslide<2->{$(b,f,d)$: P3's info set is off-path, so we may pick any belief.\\[4pt]
+But the \textbf{action} $d$ is strictly dominated \textbf{at} that info set.\\[4pt]
+There is no $\mu$ that makes this into a WSE.}
 \bsk
 \onslide<3->{\textbf{Lesson:} WSE kills the silly SPNE from Chapter 7}
 \vspace{-0.3in}
@@ -467,7 +557,7 @@ $(b,f,d)$ & \ans{0.3in}{No} & \ans{1.55in}{No belief makes $d$ optimal} \\
   \node[blue!70] at (-1.35,0.35) {SPNE};
   \draw[thick, red!70] (0.8,-0.2) ellipse (1.5 and 1.05);
   \node[red!70] at (1.45,0.35) {WSE};
-  \only<2->{\fill[green!50!black, opacity=0.3] (0.05,-0.35) ellipse (0.45 and 0.5);
+  \uncover<0>{\fill[green!50!black, opacity=0.3] (0.05,-0.35) ellipse (0.45 and 0.5);
             \node[green!40!black, font=\scriptsize] at (0.05,-0.35) {SE};}
 \end{tikzpicture}
 \end{column}
@@ -481,7 +571,7 @@ $(b,f,d)$ & \ans{0.3in}{No} & \ans{1.55in}{No belief makes $d$ optimal} \\
     \item Silly beliefs at off-path info sets can support silly play inside a subgame
 \end{itemize}
 \bsk
-\onslide<2->{\textcolor{green!40!black}{\textbf{SE}}: \textbf{sequential equilibrium}
+\uncover<0>{\textcolor{green!40!black}{\textbf{SE}}: \textbf{sequential equilibrium}
 \begin{itemize}
     \item Another solution concept. Inside both SPNE and WSE
     \item Resolves the SPNE-WSE conflict
@@ -489,25 +579,101 @@ $(b,f,d)$ & \ans{0.3in}{No} & \ans{1.55in}{No belief makes $d$ optimal} \\
 \end{column}
 \end{columns}
 \vfill
-{\footnotesize Bonanno Figures 11.10--11.11 give an example of a WSE that isn't a SPNE.}
 \vspace{-0.2in}
 \end{frame}
 
-\begin{frame}{Sequential Equilibrium: The Idea}
-WSE's weak spot: \textbf{anything goes} off the path of play
+% WSE-not-SPNE tree. #1 = scale
+\newcommand{\wsetree}[1][0.75]{%
+\begin{gametree}[player names={P1, P2}, scale=#1]
+  \branch[player=1, root=w, label=90] from (0,0) to[v=1.1, h=2.4] {Out(1,0); In};
+  \branch[label=45] from (w2) to[v=1.2, h=2.2] {L; R};
+  \branch[player=2, label=none] from (w21) to[v=1.2, h=1.2] {a(2,1); b(0,0)};
+  \branch[label=none] from (w22) to {a(1,0); b(-1,1)};
+  \informset (w21) -- (w22);
+\end{gametree}}
+
+\begin{frame}{A WSE That Isn't a SPNE}
+\begin{columns}[c]
+\begin{column}{0.5\textwidth}
+\centering
+\wsetree
+\end{column}
+\begin{column}{0.48\textwidth}
+\centering
+{\small Subgame after In}\\[4pt]
+\begin{matrixgame}[top={a, b}, left={L, R}, player names={P1, P2}]
+  \payoffmatrix{2,1 & 0,0 \\ 1,0 & -1,1}
+\end{matrixgame}
+\end{column}
+\end{columns}
 \bsk
-\textbf{Sequential equilibrium} (SE) adds a rule for surprises:
+\textbf{Candidate WSE:} (Out, L; b). \ P2 believes P1 chose R ($\mu=0$)\\[6pt]
+P2's info set reached? \ans{0.4in}{No} \ So \textbf{we} pick the belief. Given R: \ b \ans{0.25in}{1} $>$ a \ans{0.25in}{0}\\[4pt]
+P1 after In, against b: \ L \ans{0.25in}{0} $>$ R \ans{0.25in}{$-1$}\\[4pt]
+P1 at the root: \ Out \ans{0.25in}{1} $>$ In \ans{0.25in}{0}
+\bsk
+\onslide<3->{Real WSE! \ But not a SPNE: L is strictly dominant in the subgame, so P2 should play a}\\[4pt]
+\onslide<4->{\textbf{Problem:} P2 believes R, but P1's own strategy says L. \ WSE never checks}
+\vfill
+{\footnotesize Unique SPNE: (In, L; a). Sequential equilibrium rules out the silly belief.}
+\vspace{-0.2in}
+\end{frame}
+
+\begin{frame}{How WSE Relates to NE and SPNE}
+\begin{columns}[c]
+\begin{column}{0.5\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.9]
+  \draw[thick] (0,0) ellipse (2.6 and 1.8);
+  \node at (0,1.45) {NE};
+  \draw[thick, blue!70] (-0.7,-0.2) ellipse (1.5 and 1.05);
+  \node[blue!70] at (-1.35,0.35) {SPNE};
+  \draw[thick, red!70] (0.8,-0.2) ellipse (1.5 and 1.05);
+  \node[red!70] at (1.45,0.35) {WSE};
+  \fill[green!50!black, opacity=0.3] (0.05,-0.35) ellipse (0.45 and 0.5);
+            \node[green!40!black, font=\scriptsize] at (0.05,-0.35) {SE};
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{Theorem (11.3.1):} WSE $\Rightarrow$ NE
+\bsk
+\textbf{Theorem (11.3.2):} every finite game has a WSE
+\bsk
+\textbf{But:} a WSE need not be a SPNE!
 \begin{itemize}
-    \item Pretend everyone makes tiny mistakes (``trembles'')
-    \item Then every info set is reached, so Bayes' rule always works
-    \item Beliefs $=$ the limit as the mistakes shrink to zero
+    \item Silly beliefs at off-path info sets can support silly play inside a subgame
 \end{itemize}
 \bsk
-\textbf{Facts:} SE $\subseteq$ WSE $\cap$ SPNE. And an SE always exists
-\bsk
-\onslide<2->{Donut truck: SE doesn't help. Some tremble gives any $\mu$}
+\textcolor{green!40!black}{\textbf{SE}}: \textbf{sequential equilibrium}
+\begin{itemize}
+    \item Another solution concept. Inside both SPNE and WSE
+    \item Resolves the SPNE-WSE conflict
+\end{itemize}
+\end{column}
+\end{columns}
 \vfill
-{\footnotesize We cover SE only informally. For the full formal development, see Bonanno Chapter 12. Kreps \& Wilson (1982, \textit{Econometrica}).}
+\vspace{-0.2in}
+\end{frame}
+
+
+\begin{frame}{Sequential Equilibrium: The Idea}
+\textbf{THIS SLIDE WON'T BE ON THE FINAL EXAM}\\[4pt]
+One last improvement: \textbf{Sequential Equilibrium}
+\bsk
+WSE's weakness: \textbf{any belief} is allowed when Bayes' Rule fails
+\bsk
+\textbf{Sequential equilibrium} (SE) adds a restriction on such beliefs:
+\begin{itemize}
+    \item Pretend everyone makes tiny mistakes (``trembles'')
+    \item Then every info set is reached, so Bayes' rule works everywhere
+    \item Let the mistakes shrink to zero, see what beliefs converge to
+\end{itemize}
+\bsk
+\textbf{Facts:} SE $\subseteq$ WSE $\cap$ SPNE. And an SE always exist.
+\bsk
+\onslide<2->{Donut truck example: SE doesn't rule out any WSE.}
+\vfill
+{\footnotesize For the full explanation, see Bonanno Chapter 12 or Kreps \& Wilson (1982, \textit{Econometrica}).}
 \vspace{-0.2in}
 \end{frame}
 
