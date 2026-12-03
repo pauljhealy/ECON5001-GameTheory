@@ -29,7 +29,7 @@
 %   Cournot (Bonanno's numbers, Shell/Speedway): P = 34 - Q, Shell c=6,
 %     Speedway c=9 (true, prob 1/3) or c=3 (prob 2/3).
 %     Complete info: q_Shell = 31/3 = 10.33, q_Speedway = 22/3 = 7.33.
-%     BNE: q_Shell = 9, q_H = 8, q_L = 11.
+%     BNE: q_Shell = 9, q_2H = 8, q_2L = 11.
 %   Lemons logic (Akerlof; numbers styled on MobLab's defaults): seller
 %     values evenly spread on [500, 5000], buyer values 1.5x. At price p
 %     only cars worth <= p are offered; average buyer value
@@ -399,17 +399,17 @@ Cournot (deck 04): Shell and Speedway choose gallons $q_1$, $q_2$. \ $P=34-Q$
 \end{frame}
 
 \begin{frame}{Cournot BNE}
-Strategy for Speedway: one output \textbf{per type}: $q_H$ and $q_L$
+Strategy for Speedway: one output \textbf{per type}: $q_{2H}$ and $q_{2L}$
 \bsk
-\textbf{High Speedway:} $\max_{q_H}\ (34-q_1-q_H)q_H-9q_H \ \Rightarrow$ \ans{1.5in}{$q_H=\tfrac{25-q_1}{2}$}
+\textbf{High Speedway:} $\max_{q_{2H}}\ (34-q_1-q_{2H})q_{2H}-9q_{2H} \ \Rightarrow$ \ans{1.5in}{$q_{2H}=\tfrac{25-q_1}{2}$}
 \bsk
-\textbf{Low Speedway:} $\max_{q_L}\ (34-q_1-q_L)q_L-3q_L \ \Rightarrow$ \ans[3]{1.5in}{$q_L=\tfrac{31-q_1}{2}$}
+\textbf{Low Speedway:} $\max_{q_{2L}}\ (34-q_1-q_{2L})q_{2L}-3q_{2L} \ \Rightarrow$ \ans[3]{1.5in}{$q_{2L}=\tfrac{31-q_1}{2}$}
 \bsk
 \textbf{Shell}, who doesn't know the type:
-$$\max_{q_1}\ \tfrac13\big[(34-q_1-q_H)q_1-6q_1\big]+\tfrac23\big[(34-q_1-q_L)q_1-6q_1\big]$$
-$\Rightarrow$ \ans[4]{1.5in}{$q_1=14-\tfrac16q_H-\tfrac13q_L$}
+$$\max_{q_1}\ \tfrac13\big[(34-q_1-q_{2H})q_1-6q_1\big]+\tfrac23\big[(34-q_1-q_{2L})q_1-6q_1\big]$$
+$\Rightarrow$ \ans[4]{1.5in}{$q_1=14-\tfrac16q_{2H}-\tfrac13q_{2L}$}
 \bsk
-\onslide<5->{Solve: \ $q_1=$ \ans[6]{0.4in}{9} \quad $q_H=$ \ans[6]{0.4in}{8} \quad $q_L=$ \ans[6]{0.4in}{11}}
+\onslide<5->{Solve: \ $q_1=$ \ans[6]{0.4in}{9} \quad $q_{2H}=$ \ans[6]{0.4in}{8} \quad $q_{2L}=$ \ans[6]{0.4in}{11}}
 \vspace{-0.3in}
 \end{frame}
 
