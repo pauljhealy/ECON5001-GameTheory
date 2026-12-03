@@ -220,10 +220,10 @@ One-Sided Incomplete Information
 \raggedright
 Each state comes with a \textbf{game}: $\alpha\to$ type $a$'s game, $\beta\to$ type $b$'s game
 \bsk
-What's common knowledge? (Constant across states!)
-\begin{itemize}
-    \item \underline{\hspace{1.5in}} \quad \underline{\hspace{1.5in}} \quad \underline{\hspace{1.5in}}
-\end{itemize}
+% What's common knowledge? (Constant across states!)
+% \begin{itemize}
+%     \item \underline{\hspace{1.5in}} \quad \underline{\hspace{1.5in}} \quad \underline{\hspace{1.5in}}
+% \end{itemize}
 \vfill
 {\footnotesize Bonanno Figure 14.3 draws the two games swapped. This is the correct version.}
 \vspace{-0.2in}
@@ -241,7 +241,7 @@ What's common knowledge? (Constant across states!)
     \begin{itemize}
         \item Prob.\ $=$ P2's beliefs
     \end{itemize}
-    \item P1 learns it, chooses T or B
+    \item P1 sees the state, chooses T or B
     \item P2 chooses L or R \textbf{without} seeing either
 \end{enumerate}
 \end{column}
@@ -277,7 +277,8 @@ Now it's a regular game! Imperfect information, but \textbf{complete}
 \end{frame}
 
 \begin{frame}{Strategies and the Strategic Form}
-P1 has two information sets (one per type) $\Rightarrow$ strategy $=$ (choice if $a$, choice if $b$)
+P1 has two information sets (one per type) $\Rightarrow$ strategy $=$ (choice if $a$, choice if $b$)\\
+\textbf{Ex:} $TB$ means $T$ if $a$, $B$ if $b$
 \bsk
 \centering
 \only<1>{\begin{matrixgame}[top={L, R}, left={TT, TB, BT, BB}, player names={Player 1, Player 2}, w=1.9]
