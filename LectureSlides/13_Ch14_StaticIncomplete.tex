@@ -35,16 +35,16 @@
 %     only cars worth <= p are offered; average buyer value
 %     .75(500 + p) >= p iff p <= 1500. Only (1500-500)/4500 = 22% of cars
 %     can trade, though every trade would be efficient.
-%   Two-sided (Bonanno 14.8-14.9). States alpha, beta (game G), gamma
-%   (game G'). P1: {alpha}, {beta, gamma} (1/2, 1/2).
-%   P2: {alpha, beta} (2/3, 1/3), {gamma}.
-%     G:  A: C(1,3) D(0,1)   B: C(0,0) D(3,1)
-%     G': A: C(1,0) D(0,2)   B: C(0,0) D(3,1)
-%     Common prior (1/2, 1/4, 1/4).
-%     BNE: P1 "A at alpha, B at {beta,gamma}", P2 "C at {alpha,beta},
-%       D at {gamma}". P2 beliefs left: alpha-A 2/3, beta-B 1/3:
-%       C 2, D 1. Right: D 1 > C 0. P1 at alpha: A 1 > B 0.
-%       P1 at {beta,gamma}: A 1/2, B 3/2.
+%   First-price auction (two-sided; not in the book). Dos Hermanos vs
+%   Pitabilities, values independent, evenly spread on [0, 100].
+%     Rival bids v/2 => rival's bid evenly spread on [0, 50],
+%     Pr(win with b) = b/50 for b <= 50, 1 above.
+%     v = 80 table (bid: Pr, profit, EU): 80: 1, 0, 0. 60: 1, 20, 20.
+%       50: 1, 30, 30. 40: .8, 40, 32. 20: .4, 60, 24. Best = 40 = v/2.
+%     FOC of (b/50)(v - b): v - 2b = 0 => b = v/2. Bids over 50 never
+%       better: v^2/200 >= v - 50 iff (v - 100)^2 >= 0.
+%     Compare: E[high value] = 200/3 = 66.67, E[low] = 100/3 = 33.33.
+%       FPA avg price = 66.67/2 = 33.33. SPA avg price = 33.33. Equal.
 %   Worked example (Who Brings the Grill?): benefit 4 each if at least
 %   one grill. Cost Low 1, High 5. Independent, Pr(Low) = 1/2 each.
 %     4 states LL, LH, HL, HH, prior 1/4 each. True state LL.
@@ -100,24 +100,6 @@
   \branch[label=none] from (w21) to {L(6,3); R(0,9)};
   \branch[label=none] from (w22) to {L(3,3); R(3,0)};
   \informset[player=2] (w11) -- (w22);
-\end{gametree}}
-
-% Two-sided example (Bonanno Fig 14.9)
-\newcommand{\twosidedtree}[1][0.66]{%
-\begin{gametree}[player names={1, 2}, labels=short, scale=#1]
-  \branch[player=0, root=w, label=90] from (0,0) to[v=1.2, h=5.6] {$\alpha$\ $\frac24$; $\beta$\ $\frac14$; $\gamma$\ $\frac14$};
-  \branch[player=1, label=180] from (w1) to[v=1.3, h=2.6] {A; B};
-  \branch[player=1, label=none] from (w2) to {A; B};
-  \branch[player=1, label=none] from (w3) to {A; B};
-  \branch[player=2, label=none] from (w11) to[v=1.4, h=1.25] {C(1,3); D(0,1)};
-  \branch[label=none] from (w12) to {C(0,0); D(3,1)};
-  \branch[label=none] from (w21) to {C(1,3); D(0,1)};
-  \branch[label=none] from (w22) to {C(0,0); D(3,1)};
-  \branch[label=none] from (w31) to {C(1,0); D(0,2)};
-  \branch[label=none] from (w32) to {C(0,0); D(3,1)};
-  \informset[player=1] (w2) -- (w3);
-  \informset[player=2] (w11) -- (w22);
-  \informset[player=2] (w31) -- (w32);
 \end{gametree}}
 
 % Blank first, answer in its place one click later (same as deck 12):
@@ -482,86 +464,101 @@ Real versions: many types, continuous types, many players, repeated play
 Two-Sided Incomplete Information
 \end{frame}
 
-\begin{frame}{Example: Both Players Unsure}
-\begin{columns}[c]
-\begin{column}{0.58\textwidth}
-\centering
-\begin{tikzpicture}[x=0.95in, y=0.55in]
-  \foreach \x/\s/\g in {0/\alpha/G, 1/\beta/G, 2/\gamma/G'} {\node at (\x, 0.75) {$\s$}; \node[font=\footnotesize] at (\x, 1.2) {game $\g$};}
-  \node[anchor=east, text=player1] at (-0.3, 0) {1:};
-  \node[anchor=east, text=player2] at (-0.3, -1) {2:};
-  \foreach \x in {0,1,2} {\fill (\x, 0) circle (2pt); \fill (\x, -1) circle (2pt);}
-  \draw[player1, thick, rounded corners=7pt] (-0.18, -0.25) rectangle (0.18, 0.25);
-  \draw[player1, thick, rounded corners=7pt] (0.82, -0.25) rectangle (2.18, 0.25);
-  \draw[player2, thick, rounded corners=7pt] (-0.18, -1.25) rectangle (1.18, -0.75);
-  \draw[player2, thick, rounded corners=7pt] (1.82, -1.25) rectangle (2.18, -0.75);
-  \foreach \x/\y/\b in {1/0/\tfrac12, 2/0/\tfrac12, 0/-1/\tfrac23, 1/-1/\tfrac13}
-    {\node[anchor=west, font=\footnotesize] at (\x+0.04, \y) {$\b$};}
-  \draw[->, thick] (0, -1.9) -- (0, -1.4); \node[font=\scriptsize] at (0, -2.05) {true state};
-\end{tikzpicture}
-\end{column}
-\begin{column}{0.4\textwidth}
-\centering
-Game $G$\\[2pt]
-\begin{matrixgame}[top={C, D}, left={A, B}, player names={1, 2}, w=1.3, h=0.65]
-  \payoffmatrix{1,3 & 0,1 \\ 0,0 & 3,1}
-\end{matrixgame}\\[6pt]
-Game $G'$\\[2pt]
-\begin{matrixgame}[top={C, D}, left={A, B}, player names={1, 2}, w=1.3, h=0.65]
-  \payoffmatrix{1,0 & 0,2 \\ 0,0 & 3,1}
-\end{matrixgame}
-\end{column}
-\end{columns}
-\bsk
-At $\alpha$: both know it's $G$. But P2 isn't sure P1 knows!
-\vspace{-0.3in}
-\end{frame}
-
-\begin{frame}{Which Probabilities for Nature?}
-One-sided: use the uninformed player's beliefs. Two-sided: \textbf{two} sets of beliefs!
+\begin{frame}{The Gameday Permit, Again}
+Deck 04: Dos Hermanos and Pitabilities bid for the gameday permit
 \begin{itemize}
-    \item P1 puts $\tfrac12$ on $\beta$. P2 puts $\tfrac13$ on $\beta$. Which one?
+    \item Sealed bids. High bid wins and \textbf{pays its own bid}
+    \item Your value $v$: what the permit is worth to you. Only you know it
+    \item Rival's value: equally likely anywhere from \$0 to \$100
+    \item Payoff: $v-b$ if you win, 0 if you lose
 \end{itemize}
 \bsk
-\onslide<2->{Neither! Use the \textbf{common prior} (deck 11): one $p$ that gives both players' beliefs
-\vspace{0.6in}
-
-$p(\alpha)=$ \ans[3]{0.4in}{$\tfrac12$} \quad $p(\beta)=$ \ans[3]{0.4in}{$\tfrac14$} \quad $p(\gamma)=$ \ans[3]{0.4in}{$\tfrac14$}}
-\bsk
-\onslide<4->{\textbf{No common prior?} Then no Harsanyi transformation (Bonanno Exercise 14.6)}
-\vspace{-0.3in}
-\end{frame}
-
-\begin{frame}{The Harsanyi Game}
-\centering
-\twosidedtree
-\bsk
-\raggedright
-P1 knows if the state is $\alpha$. P2 knows if the state is $\gamma$
+\textbf{Two-sided:} each truck knows its own value, not the other's
+\begin{itemize}
+    \item Type $=$ value. Every number from 0 to 100 is a type!
+    \item Strategy $=$ one bid per type: a \textbf{bid function} $b(v)$
+    \item Common prior: values independent, evenly spread
+\end{itemize}
 \vfill
-{\footnotesize Bonanno Figure 14.9.}
+{\footnotesize Not in the book. Ties: flip a coin. You played this in MobLab back in deck 04.}
 \vspace{-0.2in}
 \end{frame}
 
-\begin{frame}{Checking a BNE}
+\begin{frame}{Why Not Bid Your Value?}
+Bid $b=v$: win or lose, your payoff is \ans{0.4in}{0}
+\bsk
+\onslide<3->{Bid below your value (\textbf{shade} your bid): a trade-off
+$$\text{Expected payoff}=\underbrace{\Pr(\text{win with } b)}_{\text{goes up with } b}\times\underbrace{(v-b)}_{\text{goes down with } b}$$}
+\bsk
+\onslide<4->{To know $\Pr(\text{win})$, you need a guess about the rival's \textbf{bid function}
+\begin{itemize}
+    \item Just like Shell needed a guess about $q_H$ and $q_L$
+\end{itemize}}
+\vspace{-0.3in}
+\end{frame}
+
+\begin{frame}{Guess: Rival Bids Half}
+Say Pitabilities bids half its value: $b(v)=v/2$
+\begin{itemize}
+    \item Its bid is evenly spread from \$0 to \$\ans{0.3in}{50}
+\end{itemize}
+\bsk
+You're Dos Hermanos, and your value is $v=80$
+\bsk
 \centering
-\twosidedtree[0.5]
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|c|}
+\hline
+Your bid & $\Pr(\text{win})$ & Profit if win & Expected payoff \\
+\hline
+80 & \ans[3]{0.4in}{1} & \ans[3]{0.4in}{0} & \ans[3]{0.4in}{0} \\
+60 & \ans[3]{0.4in}{1} & \ans[3]{0.4in}{20} & \ans[3]{0.4in}{20} \\
+50 & \ans[3]{0.4in}{1} & \ans[3]{0.4in}{30} & \ans[3]{0.4in}{30} \\
+40 & \ans[3]{0.4in}{.8} & \ans[3]{0.4in}{40} & \ans[3]{0.4in}{32} \\
+20 & \ans[3]{0.4in}{.4} & \ans[3]{0.4in}{60} & \ans[3]{0.4in}{24} \\
+\hline
+\end{tabular}
 \bsk
 \raggedright
-\begin{columns}[T]
-\begin{column}{0.48\textwidth}
-Candidate:\\
-P1: A at $\alpha$, B at $\{\beta,\gamma\}$\\
-P2: C at $\{\alpha,\beta\}$, D at $\{\gamma\}$
-\end{column}
-\begin{column}{0.5\textwidth}
-P2's left info set. Beliefs: \ans{0.8in}{$\alpha$: $\tfrac23$, $\beta$: $\tfrac13$}\\[3pt]
-P2: C gives \ans[3]{0.3in}{2}, D gives \ans[3]{0.3in}{1}\\[3pt]
-P1 at $\{\beta,\gamma\}$: A \ans[4]{0.3in}{$\tfrac12$}, B \ans[4]{0.3in}{$\tfrac32$}
-\end{column}
-\end{columns}
+\onslide<4->{Best of these: bid \ans[4]{0.3in}{40}. That's \textbf{half} your value!}
+\vspace{-0.3in}
+\end{frame}
+
+\begin{frame}{Is ``Bid Half'' a BNE?}
+Any value $v$. Rival bids half. You bid $b\le 50$:
+$$\max_b\ \underbrace{\frac{b}{50}}_{\Pr(\text{win})}\times\underbrace{(v-b)}_{\text{profit if win}} \quad\Rightarrow\quad b=\text{\ans{0.5in}{$v/2$}}$$
+\bsk
+\onslide<3->{So ``bid half'' is a best reply to ``bid half''\\[4pt]
+\textbf{BNE:} both trucks bid $b(v)=v/2$}
+\bsk
+\onslide<4->{\textbf{Lesson:} each type best-responds to the rival's whole \textbf{bid function}
+\begin{itemize}
+    \item Averaging over all the rival's types (values)
+\end{itemize}}
 \vfill
-{\footnotesize Three or more players (\S14.4): same steps, more bookkeeping.}
+{\footnotesize Uses calculus. We guessed, then checked. Deriving $b(v)$ from scratch takes more math.\\
+Bidding over 50 wins for sure, but pays more than needed. With $n$ bidders: $b(v)=\frac{n-1}{n}v$.}
+\vspace{-0.2in}
+\end{frame}
+
+\begin{frame}{First-Price vs.\ Second-Price}
+\centering
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|l|c|c|}
+\hline
+ & First-price & Second-price (deck 04) \\
+\hline
+Bid & $v/2$ & \ans{1in}{$v$} \\
+Who wins? & \ans{1.3in}{higher value} & \ans{1.3in}{higher value} \\
+Winner pays & \ans{1.3in}{half the high value} & \ans{1.3in}{the low value} \\
+Avg.\ price & \ans[3]{1in}{33.33} & \ans[3]{1in}{33.33} \\
+\hline
+\end{tabular}
+\bsk
+\raggedright
+\onslide<4->{Same average revenue for the seller! \textbf{Revenue equivalence}}
+\vfill
+{\footnotesize Not in the book. Avg.\ high value $=66.67$, avg.\ low value $=33.33$. Vickrey (1961, \textit{J.\ Finance}). 1996 Nobel Prize.}
 \vspace{-0.2in}
 \end{frame}
 
@@ -613,7 +610,7 @@ Jordan and Casey tailgate before the game. Each chooses: \textbf{Bring} a grill 
         \item Pooling vs.\ separating
     \end{itemize}
     \item A BNE may not be a NE of the true game
-    \item Two-sided: needs a common prior
+    \item Two-sided: common prior. First-price auction: bid $v/2$
 \end{itemize}
 \vfill
 \vspace{-0.4in}
