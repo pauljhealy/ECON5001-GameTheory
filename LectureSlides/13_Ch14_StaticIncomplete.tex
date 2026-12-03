@@ -114,6 +114,11 @@
   \informset[player=2] (w31) -- (w32);
 \end{gametree}}
 
+% Blank first, answer in its place one click later (same as deck 12):
+% \ans[overlay]{width}{answer}. The answer shows from <overlay> on
+% (default 2). Same box size either way, so nothing moves.
+\newcommand{\ans}[3][2]{\alt<#1->{\makebox[#2]{\alert{#3}}}{\makebox[#2]{\vphantom{#3}\underline{\hspace{#2}}}}}
+
 \begin{document}
 
 \frame{\maketitle}
@@ -301,22 +306,22 @@ A \textbf{Bayesian Nash equilibrium} (BNE) is a NE of the game from the Harsanyi
 \bsk
 ``Bayesian'' just reminds us it came from incomplete information
 \bsk
-Our example: pure BNE are \underline{\hspace{1.1in}} and \underline{\hspace{1.1in}}
+Our example: pure BNE are \ans{1.1in}{$((T,B),R)$} and \ans{1.1in}{$((B,T),L)$}
 \bsk
-\onslide<2->{\textbf{Fact:} the Harsanyi game is finite $\Rightarrow$ a BNE always exists (maybe mixed)}
+\onslide<3->{\textbf{Fact:} the Harsanyi game is finite $\Rightarrow$ a BNE always exists (maybe mixed)}
 \vspace{-0.3in}
 \end{frame}
 
 \begin{frame}{What Does a BNE Mean?}
 Take the BNE $((T,B),R)$. The true state is $\beta$ (type $b$)
 \begin{itemize}
-    \item What actually gets played? \underline{\hspace{0.8in}}
-    \item Is that a NE of the true game? \underline{\hspace{0.8in}}
+    \item What actually gets played? \ans{0.8in}{$(B,R)$}
+    \item Is that a NE of the true game? \ans[3]{0.8in}{No}
 \end{itemize}
 \bsk
 \textbf{Lesson:} a BNE need not be a NE of the game actually being played
 \bsk
-\onslide<2->{But P1 \textbf{knows} she's type $b$. Why plan for type $a$??
+\onslide<4->{But P1 \textbf{knows} she's type $b$. Why plan for type $a$??
 \begin{itemize}
     \item Her strategy $(T,B)$ $=$ what she actually does ($B$)\\
     $+$ what P2 \textbf{thinks} type $a$ would do ($T$)
@@ -333,9 +338,9 @@ In a pure BNE, the informed player is
 \end{itemize}
 \end{block}
 \bsk
-Our BNE: $((T,B),R)$ is \underline{\hspace{1in}} \quad $((B,T),L)$ is \underline{\hspace{1in}}
+Our BNE: $((T,B),R)$ is \ans{1in}{separating} \quad $((B,T),L)$ is \ans{1in}{separating}
 \bsk
-\onslide<2->{Separating: P1's choice would \textbf{reveal} her type, if P2 could see it}
+\onslide<3->{Separating: P1's choice would \textbf{reveal} her type, if P2 could see it}
 \vspace{-0.3in}
 \end{frame}
 
@@ -349,12 +354,12 @@ Our BNE: $((T,B),R)$ is \underline{\hspace{1in}} \quad $((B,T),L)$ is \underline
 Is $((B,T),L)$ a BNE?
 \bsk
 \textbf{P2's beliefs} (Bayes):\\
-(type $a$, B): \underline{\hspace{0.4in}} \ (type $b$, T): \underline{\hspace{0.4in}}
+(type $a$, B): \ans{0.4in}{$\tfrac23$} \ (type $b$, T): \ans{0.4in}{$\tfrac13$}
 \bsk
-P2: L gives \underline{\hspace{0.3in}} \ R gives \underline{\hspace{0.3in}}
+P2: L gives \ans[3]{0.3in}{3} \ R gives \ans[3]{0.3in}{3}
 \bsk
-\textbf{Type $a$} vs.\ L: \ T \underline{\hspace{0.25in}} \ B \underline{\hspace{0.25in}}\\[4pt]
-\textbf{Type $b$} vs.\ L: \ T \underline{\hspace{0.25in}} \ B \underline{\hspace{0.25in}}
+\textbf{Type $a$} vs.\ L: \ T \ans[4]{0.25in}{0} \ B \ans[4]{0.25in}{3}\\[4pt]
+\textbf{Type $b$} vs.\ L: \ T \ans[5]{0.25in}{6} \ B \ans[5]{0.25in}{3}
 \end{column}
 \end{columns}
 \bsk
@@ -380,7 +385,7 @@ Cournot (deck 04): Shell and Speedway choose gallons $q_1$, $q_2$. \ $P=34-Q$
 \textbf{Benchmark}, complete info (both know $c_2=9$):
 \begin{itemize}
     \item Shell: $\max_{q_1}\ (34-q_1-q_2)q_1-6q_1$ \quad Speedway: $\max_{q_2}\ (34-q_1-q_2)q_2-9q_2$
-    \item $q_1=$ \underline{\hspace{0.5in}} \qquad $q_2=$ \underline{\hspace{0.5in}}
+    \item $q_1=$ \ans{0.5in}{$\tfrac{31}{3}$} \qquad $q_2=$ \ans{0.5in}{$\tfrac{22}{3}$}
 \end{itemize}
 \vfill
 {\footnotesize Bonanno \S14.2. Uses calculus, like deck 04.}
@@ -390,15 +395,15 @@ Cournot (deck 04): Shell and Speedway choose gallons $q_1$, $q_2$. \ $P=34-Q$
 \begin{frame}{Cournot BNE}
 Strategy for Speedway: one output \textbf{per type}: $q_H$ and $q_L$
 \bsk
-\textbf{High Speedway:} $\max_{q_H}\ (34-q_1-q_H)q_H-9q_H \ \Rightarrow$ \underline{\hspace{1.5in}}
+\textbf{High Speedway:} $\max_{q_H}\ (34-q_1-q_H)q_H-9q_H \ \Rightarrow$ \ans{1.5in}{$q_H=\tfrac{25-q_1}{2}$}
 \bsk
-\textbf{Low Speedway:} $\max_{q_L}\ (34-q_1-q_L)q_L-3q_L \ \Rightarrow$ \underline{\hspace{1.5in}}
+\textbf{Low Speedway:} $\max_{q_L}\ (34-q_1-q_L)q_L-3q_L \ \Rightarrow$ \ans[3]{1.5in}{$q_L=\tfrac{31-q_1}{2}$}
 \bsk
 \textbf{Shell}, who doesn't know the type:
 $$\max_{q_1}\ \tfrac13\big[(34-q_1-q_H)q_1-6q_1\big]+\tfrac23\big[(34-q_1-q_L)q_1-6q_1\big]$$
-$\Rightarrow$ \underline{\hspace{1.5in}}
+$\Rightarrow$ \ans[4]{1.5in}{$q_1=14-\tfrac16q_H-\tfrac13q_L$}
 \bsk
-\onslide<2->{Solve: \ $q_1=$ \underline{\hspace{0.4in}} \quad $q_H=$ \underline{\hspace{0.4in}} \quad $q_L=$ \underline{\hspace{0.4in}}}
+\onslide<5->{Solve: \ $q_1=$ \ans[6]{0.4in}{9} \quad $q_H=$ \ans[6]{0.4in}{8} \quad $q_L=$ \ans[6]{0.4in}{11}}
 \vspace{-0.3in}
 \end{frame}
 
@@ -409,16 +414,16 @@ $\Rightarrow$ \underline{\hspace{1.5in}}
 \hline
  & Complete info & Incomplete info \\
 \hline
-Shell & 10.33 & \hspace{0.8in} \\
-Speedway (really High) & 7.33 & \\
+Shell & 10.33 & \ans{0.8in}{9} \\
+Speedway (really High) & 7.33 & \ans{0.8in}{8} \\
 \hline
 \end{tabular}
 \bsk
 \raggedright
-\onslide<2->{Shell fears a low-cost (aggressive) rival $\Rightarrow$ Shell produces \underline{\hspace{0.6in}}\\[4pt]
-So High Speedway faces less competition $\Rightarrow$ produces \underline{\hspace{0.6in}}}
+\onslide<3->{Shell fears a low-cost (aggressive) rival $\Rightarrow$ Shell produces \ans[4]{0.6in}{less}\\[4pt]
+So High Speedway faces less competition $\Rightarrow$ produces \ans[4]{0.6in}{more}}
 \bsk
-\onslide<3->{\textbf{Lesson:} beliefs about your type change what others do, even when they're wrong}
+\onslide<5->{\textbf{Lesson:} beliefs about your type change what others do, even when they're wrong}
 \vspace{-0.3in}
 \end{frame}
 
@@ -455,8 +460,8 @@ Real versions: many types, continuous types, many players, repeated play
 \textbf{Akerlof's logic:} say seller values are spread evenly from \$500 to \$5{,}000
 \begin{itemize}
     \item At price $p$: only cars worth $\le p$ to their seller get offered
-    \item Avg.\ value to the buyer: $1.5\times\frac{500+p}{2}$. Worth paying $p$ only if $p\le$ \underline{\hspace{0.5in}}
-    \item Only \underline{\hspace{0.4in}}\% of cars trade, though \textbf{every} trade would help both!
+    \item Avg.\ value to the buyer: $1.5\times\frac{500+p}{2}$. Worth paying $p$ only if $p\le$ \ans{0.5in}{\$1{,}500}
+    \item Only \ans[3]{0.4in}{22}\% of cars trade, though \textbf{every} trade would help both!
 \end{itemize}
 \vfill
 {\footnotesize Not in the book. Akerlof (1970, \textit{QJE}). 2001 Nobel Prize.}
@@ -515,9 +520,9 @@ One-sided: use the uninformed player's beliefs. Two-sided: \textbf{two} sets of 
 \onslide<2->{Neither! Use the \textbf{common prior} (deck 11): one $p$ that gives both players' beliefs
 \vspace{0.6in}
 
-$p(\alpha)=$ \underline{\hspace{0.4in}} \quad $p(\beta)=$ \underline{\hspace{0.4in}} \quad $p(\gamma)=$ \underline{\hspace{0.4in}}}
+$p(\alpha)=$ \ans[3]{0.4in}{$\tfrac12$} \quad $p(\beta)=$ \ans[3]{0.4in}{$\tfrac14$} \quad $p(\gamma)=$ \ans[3]{0.4in}{$\tfrac14$}}
 \bsk
-\onslide<3->{\textbf{No common prior?} Then no Harsanyi transformation (Bonanno Exercise 14.6)}
+\onslide<4->{\textbf{No common prior?} Then no Harsanyi transformation (Bonanno Exercise 14.6)}
 \vspace{-0.3in}
 \end{frame}
 
@@ -544,9 +549,9 @@ P1: A at $\alpha$, B at $\{\beta,\gamma\}$\\
 P2: C at $\{\alpha,\beta\}$, D at $\{\gamma\}$
 \end{column}
 \begin{column}{0.5\textwidth}
-P2's left info set. Beliefs: \underline{\hspace{0.8in}}\\[3pt]
-P2: C gives \underline{\hspace{0.3in}}, D gives \underline{\hspace{0.3in}}\\[3pt]
-P1 at $\{\beta,\gamma\}$: A \underline{\hspace{0.3in}}, B \underline{\hspace{0.3in}}
+P2's left info set. Beliefs: \ans{0.8in}{$\alpha$: $\tfrac23$, $\beta$: $\tfrac13$}\\[3pt]
+P2: C gives \ans[3]{0.3in}{2}, D gives \ans[3]{0.3in}{1}\\[3pt]
+P1 at $\{\beta,\gamma\}$: A \ans[4]{0.3in}{$\tfrac12$}, B \ans[4]{0.3in}{$\tfrac32$}
 \end{column}
 \end{columns}
 \vfill
