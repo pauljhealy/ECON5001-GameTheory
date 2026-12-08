@@ -153,13 +153,13 @@ Feel free to talk! And play it the way you'd actually play it.
 \end{frame}
 
 \begin{frame}{Imperfect vs.\ Incomplete Information}
-\textbf{Imperfect information} (Chapter 4)
+\textbf{\uline{Imperfect} information} (Chapter 4)
 \begin{itemize}
     \item You don't know what others \textbf{did} earlier
     \item Information sets with more than one node
 \end{itemize}
 \bsk
-\textbf{Incomplete information} (now)
+\textbf{\uline{Incomplete} information} (now)
 \begin{itemize}
     \item You don't know what \textbf{game} you're playing
     \item Someone's payoffs (or actions, or...) are uncertain
@@ -168,7 +168,7 @@ Feel free to talk! And play it the way you'd actually play it.
 \textbf{Ex:} someone says you owe them money and threatens to sue
 \begin{itemize}
     \item Will they really sue? Depends on their \textbf{type}: aggressive or not
-    \item You don't know their type. They do
+    \item You don't know their type.
 \end{itemize}
 \vspace{-0.3in}
 \end{frame}
@@ -181,16 +181,162 @@ Feel free to talk! And play it the way you'd actually play it.
 One-Sided Incomplete Information
 \end{frame}
 
-\begin{frame}{Example: Two Possible Games}
+% ---------------------------------------------------------------------
+% FIGHTING AN OPPONENT OF UNKNOWN STRENGTH (one-sided, p = Pr(Strong) = 1/3)
+%   Strong: F: (1,-1) (1,0)   Y: (0,1) (0,0)
+%   Weak:   F: (-1,1) (1,0)   Y: (0,1) (0,0)
+%   Strategic form (row = P1 "if Strong, if Weak"), cols F, Y:
+%     FF: (-1/3,1/3) (1,0)    FY: (1/3,1/3) (1/3,0)
+%     YF: (-2/3,1)   (2/3,0)  YY: (0,1)     (0,0)
+%   Unique pure BNE: (FY, F). (p < 1/2: P2 fights, Weak yields.)
+% ---------------------------------------------------------------------
+\newcommand{\strongG}[1][]{%
+\begin{matrixgame}[top={F, Y}, left={F, Y}, player names={1, 2}, #1]
+  \payoffmatrix{1,-1 & 1,0 \\ 0,1 & 0,0}
+\end{matrixgame}}
+\newcommand{\weakG}[1][]{%
+\begin{matrixgame}[top={F, Y}, left={F, Y}, player names={1, 2}, #1]
+  \payoffmatrix{-1,1 & 1,0 \\ 0,1 & 0,0}
+\end{matrixgame}}
+\newcommand{\fighttree}[1][0.62]{%
+\begin{gametree}[player names={1, 2}, labels=short, scale=#1]
+  \branch[player=0, root=w, label=90] from (0,0) to[v=1.2, h=5.8] {Strong\ $\frac13$; Weak\ $\frac23$};
+  \branch[player=1, label=180] from (w1) to[v=1.3, h=2.9] {F; Y};
+  \branch[player=1, label=0] from (w2) to {F; Y};
+  \branch[player=2, label=none] from (w11) to[v=1.5, h=1.45] {F(1,-1); Y(1,0)};
+  \branch[label=none] from (w12) to {F(0,1); Y(0,0)};
+  \branch[label=none] from (w21) to {F(-1,1); Y(1,0)};
+  \branch[label=none] from (w22) to {F(0,1); Y(0,0)};
+  \informset[player=2] (w11) -- (w22);
+\end{gametree}}
+
+% ======================= frames (after \begin{document}) =======================
+
+\begin{frame}{Example: Fighting an Opponent of Unknown Strength}
 \begin{columns}[T]
 \begin{column}{0.48\textwidth}
 \centering
-\textbf{P1 is type $a$}\\[4pt]
+\textbf{P1 is Strong (1/3 chance)}\\[4pt]
+\strongG
+\end{column}
+\begin{column}{0.48\textwidth}
+\centering
+\textbf{P1 is Weak (2/3 chance)}\\[4pt]
+\weakG
+\end{column}
+\end{columns}
+\bsk
+\begin{itemize}
+    \item If both fight, the stronger player wins (P2 is medium strong)
+    \item P1 knows their type. P2 doesn't
+    \item P2 thinks: Strong with prob.\ $p=\tfrac13$, Weak with prob.\ $\tfrac23$
+    \item Everything is common knowledge \textit{except} which type P1 really is
+\end{itemize}
+\vspace{-0.2in}
+\end{frame}
+
+\begin{frame}{The Harsanyi Transformation}
+\begin{columns}[c]
+\begin{column}{0.48\textwidth}
+\centering
+\fighttree
+\end{column}
+\begin{column}{0.50\textwidth}
+\centering
+{\large\alert{Prob.\ $\frac13$:}} \textbf{P1 is Strong}\\[2pt]
+\strongG[w=1.1, h=0.55]\\[10pt]
+{\large\alert{Prob.\ $\frac23$:}} \textbf{P1 is Weak}\\[2pt]
+\weakG[w=1.1, h=0.55]
+\end{column}
+\end{columns}
+\bsk
+Nature (N) picks P1's type. P1 sees it, P2 doesn't
+\bsk
+SPNE? No proper subgames. WSE? 2's infoset is always on-path
+\vspace{-0.3in}
+\end{frame}
+
+% Copy of the preamble's \smg with this game's labels
+% (passing top=/left= to \smg draws both label sets on top of each other)
+\newcommand{\fsmgs}[2][]{\vcenter{\hbox{\begin{matrixgame}[top={F, Y}, left={F$\cdot$, F$\cdot$, Y$\cdot$, Y$\cdot$}, players=false, w=1.05, #1]
+  \payoffmatrix{#2}
+\end{matrixgame}}}}
+\newcommand{\fsmgw}[2][]{\vcenter{\hbox{\begin{matrixgame}[top={F, Y}, left={$\cdot$F, $\cdot$Y, $\cdot$F, $\cdot$Y}, players=false, w=1.05, #1]
+  \payoffmatrix{#2}
+\end{matrixgame}}}}
+\newcommand{\fsmg}[2][]{\vcenter{\hbox{\begin{matrixgame}[top={F, Y}, left={FF, FY, YF, YY}, players=false, w=1.05, #1]
+  \payoffmatrix{#2}
+\end{matrixgame}}}}
+
+\begin{frame}{Strategies and the Strategic Form}
+\begin{columns}[c]
+\begin{column}{0.55\textwidth}
+\centering
+\fighttree[0.5]
+\end{column}
+\begin{column}{0.43\textwidth}
+\textbf{Strategies:}\\[4pt]
+P1: $\{FF, FY, YF, YY\}$\\
+{\footnotesize\quad (if Strong, if Weak)}\\[6pt]
+P2: $\{F, Y\}$
+\end{column}
+\end{columns}
+\vspace{6pt}
+\centering
+\begin{tabular}{@{}c@{\hspace{4pt}}c@{\hspace{4pt}}c@{}}
+If Strong & If Weak & Expected \\[2pt]
+$\dfrac13\left[\fsmgs{1,-1 & 1,0 \\ 1,-1 & 1,0 \\ 0,1 & 0,0 \\ 0,1 & 0,0}\right]$ &
+$+\ \dfrac23\left[\fsmgw{-1,1 & 1,0 \\ 0,1 & 0,0 \\ -1,1 & 1,0 \\ 0,1 & 0,0}\right]$ &
+$=\ \only<1>{\fsmg[w=1.2]{-\frac13,\frac13 & 1,0 \\ {}, & {}, \\ {}, & {}, \\ {}, & {}, }}\only<2>{\fsmg[w=1.2]{-\frac13,\frac13 & 1,0 \\ \frac13,\frac13 & \frac13,0 \\ -\frac23,1 & \frac23,0 \\ 0,1 & 0,0}}\only<3->{\fsmg[w=1.2]{-\frac13,\underline{\frac13} & \underline{1},0 \\ \underline{\frac13},\underline{\frac13} & \frac13,0 \\ -\frac23,\underline{1} & \frac23,0 \\ 0,\underline{1} & 0,0}}$
+\end{tabular}\\[4pt]
+\only<3->{\textbf{``Bayes-Nash Equilibrium'' (BNE):} (FY,F)}
+\vspace{-0.3in}
+\end{frame}
+
+\begin{frame}{Bayes-Nash Equilibrium (BNE)}
+Bayes-Nash Equilibrium (BNE) for games of incomplete information:
+\begin{enumerate}
+    \item Do the ``Harsanyi transformation''
+    \begin{itemize}
+        \item Write it as a tree
+        \item Nature moves first, picking types with known probabilities
+    \end{itemize}
+    \item Strategies specify what each type does (e.g., FF, FY, YF, and YY)
+    \item Write out the strategic-form matrix
+    \begin{itemize}
+        \item Use \textbf{expected} payoffs, based on type probabilities
+    \end{itemize}
+    \item Nash equilibria of that are called \textbf{Bayes-Nash equilibria (BNE)}
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Weak Sequential Equilibrium??}
+\begin{columns}[c]
+\begin{column}{0.48\textwidth}
+\centering
+\fighttree
+\end{column}
+\begin{column}{0.50\textwidth}
+Would adding beliefs change anything?\\[6pt]
+\onslide<2->{Suppose P1 plays FY... what are beliefs?\\[4pt]}
+\onslide<3->{Infoset is on-path!! Beliefs are pinned down\\[6pt]Updated belief is basically the prior\\[6pt]Expected payoff matrix already uses the correct updated beliefs ($\tfrac13$ and $\tfrac23$ here)}
+\end{column}
+\end{columns}
+\bsk
+\onslide<4->{\textbf{Chapter 15 (not covered):} if P1 moved first and P2 saw their move, P1's move could reveal their type... or not!\\[4pt]Now we get off-path infosets and need refinements like WSE and Sequential Equilibrium to track how beliefs update.}
+\vspace{-0.3in}
+\end{frame}
+
+\begin{frame}{Bonanno's Example: Two Possible Games}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\centering
+\textbf{P1 is type $a$ (2/3 chance)}\\[4pt]
 \gamea
 \end{column}
 \begin{column}{0.48\textwidth}
 \centering
-\textbf{P1 is type $b$} (the true game)\\[4pt]
+\textbf{P1 is type $b$} (1/3 chance; true game)\\[4pt]
 \gameb
 \end{column}
 \end{columns}
@@ -206,21 +352,21 @@ One-Sided Incomplete Information
 \vspace{-0.2in}
 \end{frame}
 
-\begin{frame}{The Knowledge-Belief Structure}
-\centering
-\onesided
-\bsk
-\raggedright
-Each state comes with a \textbf{game}: $\alpha\to$ type $a$'s game, $\beta\to$ type $b$'s game
-\bsk
-% What's common knowledge? (Constant across states!)
-% \begin{itemize}
-%     \item \underline{\hspace{1.5in}} \quad \underline{\hspace{1.5in}} \quad \underline{\hspace{1.5in}}
-% \end{itemize}
-\vfill
-{\footnotesize Bonanno Figure 14.3 draws the two games swapped. This is the correct version.}
-\vspace{-0.2in}
-\end{frame}
+% \begin{frame}{The Knowledge-Belief Structure}
+% \centering
+% \onesided
+% \bsk
+% \raggedright
+% Each state comes with a \textbf{game}: $\alpha\to$ type $a$'s game, $\beta\to$ type $b$'s game
+% \bsk
+% % What's common knowledge? (Constant across states!)
+% % \begin{itemize}
+% %     \item \underline{\hspace{1.5in}} \quad \underline{\hspace{1.5in}} \quad \underline{\hspace{1.5in}}
+% % \end{itemize}
+% \vfill
+% {\footnotesize Bonanno Figure 14.3 draws the two games swapped. This is the correct version.}
+% \vspace{-0.2in}
+% \end{frame}
 
 \begin{frame}{The Harsanyi Transformation}
 \begin{columns}[c]
@@ -265,7 +411,7 @@ Now it's a regular game! Imperfect information, but \textbf{complete}
 \end{column}
 \end{columns}
 \vfill
-{\footnotesize Not in the book. Harsanyi's Nobel autobiography (nobelprize.org).}
+{\footnotesize See: nobelprize.org}
 \vspace{-0.2in}
 \end{frame}
 
@@ -351,120 +497,305 @@ P2: L gives \ans[3]{0.3in}{3} \ R gives \ans[3]{0.3in}{3}
 \end{column}
 \end{columns}
 \bsk
-This is WSE logic: Bayesian updating $+$ best replies. Bonanno uses it a lot
-\vfill
-{\footnotesize WSE $\Rightarrow$ NE (Theorem 11.3.1), so a WSE of the Harsanyi game gives a BNE.}
+This is WSE-like logic: Bayesian updating $+$ best replies. But it's not ruling anything out
 \vspace{-0.2in}
 \end{frame}
 
-% ==============================================================
-% COURNOT WITH UNKNOWN COSTS
-% ==============================================================
+% ---- Posted-price lemons example -------------------------------------
+% Seller (P1) value v = 20 or 40, prob 1/2 each. Buyer (P2) value 1.5v.
+% Seller posts p = 25 or 50, or Keeps. Buyer sees p, not v.
+%   Payoffs (P1, P2) if Accept:  v=20: p=25 (5,5)    p=50 (30,-20)
+%                                v=40: p=25 (-15,35) p=50 (10,10)
+%   Reject or Keep: (0,0).
+% ANSWERS
+%   Buyer always accepts 25 (5 and 35 both > 0).
+%   At 50 buyer accepts iff Pr(v=40 | 50) >= 2/3.
+%   Unique pure BNE: v=20 posts 25, v=40 Keeps. Buyer accepts 25,
+%   rejects 50 (off path; belief v=20 works). Separating.
+%     v=20: 5 > 0 (rejected 50 or Keep). v=40: 0 >= 0 (rejected 50),
+%     0 > -15 (25).
+%   Other candidates fail: pool on 50 -> belief 1/2 -> Reject, v=20
+%   deviates to 25. (25, 50) -> 50 reveals v=40 -> Accept, v=20 mimics.
+%   Both Keep -> v=20 deviates to 25. If buyer accepted 50, v=20 would
+%   post 50, so rejecting 50 is what holds it together.
+%   Continuous analog (MobLab, v ~ U[500, 5000]): types v <= p* post p*,
+%   higher types post a price no one pays; any p* in [750, 1500].
+% ---------------------------------------------------------------------
 
-\begin{frame}{Shell vs.\ Speedway, Again}
-Cournot (deck 04): Shell and Speedway choose gallons $q_1$, $q_2$. \ $P=34-Q$
-\begin{itemize}
-    \item Shell's cost: \$6/gallon. Common knowledge
-    \item Speedway's cost: really \$9/gallon (High)
-    \item But Shell thinks: High ($\tfrac13$) or a new low-cost tech, \$3 (Low, $\tfrac23$)
-    \item Speedway knows its own cost
-\end{itemize}
-\bsk
-\textbf{Benchmark}, complete info (both know $c_2=9$):
-\begin{itemize}
-    \item Shell: $\max_{q_1}\ (34-q_1-q_2)q_1-6q_1$ \quad Speedway: $\max_{q_2}\ (34-q_1-q_2)q_2-9q_2$
-    \item $q_1=$ \ans{0.5in}{$\tfrac{31}{3}$} \qquad $q_2=$ \ans{0.5in}{$\tfrac{22}{3}$}
-\end{itemize}
-\vfill
-{\footnotesize Bonanno \S14.2. Uses calculus, like deck 04.}
-\vspace{-0.2in}
+
+\begin{frame}[standout]
+The Market for Lemons (MobLab Exercise)\\[6pt]
+NOT ON THE FINAL
 \end{frame}
 
-\begin{frame}{Cournot BNE}
-Strategy for Speedway: one output \textbf{per type}: $q_{2H}$ and $q_{2L}$
+\begin{frame}{The Market for Lemons: Simple Setup}
+Simplified version of the MobLab game:
+\bsk 
+\textbf{Seller} (P1) owns an item worth $v$ to them (no cost)
+\begin{itemize}
+    \item $v=20$ or $v=40$, each with prob.\ $\tfrac12$. Seller knows $v$
+    \item Seller posts a price, $p=25$ or $p=50$, or \textbf{Keeps} the item
+\end{itemize}
 \bsk
-\textbf{High Speedway:} $\max_{q_{2H}}\ (34-q_1-q_{2H})q_{2H}-9q_{2H} \ \Rightarrow$ \ans{1.5in}{$q_{2H}=\tfrac{25-q_1}{2}$}
+\textbf{Buyer} (P2) values it at $1.5v$ (so, either 30 or 60)
+\begin{itemize}
+    \item Doesn't know $v$ but sees $p$
+    \item Accept (A) or Reject (R)
+    \item The price $p$ may convey information!
+\end{itemize}
 \bsk
-\textbf{Low Speedway:} $\max_{q_{2L}}\ (34-q_1-q_{2L})q_{2L}-3q_{2L} \ \Rightarrow$ \ans[3]{1.5in}{$q_{2L}=\tfrac{31-q_1}{2}$}
-\bsk
-\textbf{Shell}, who doesn't know the type:
-$$\max_{q_1}\ \tfrac13\big[(34-q_1-q_{2H})q_1-6q_1\big]+\tfrac23\big[(34-q_1-q_{2L})q_1-6q_1\big]$$
-$\Rightarrow$ \ans[4]{1.5in}{$q_1=14-\tfrac16q_{2H}-\tfrac13q_{2L}$}
-\bsk
-\onslide<5->{Solve: \ $q_1=$ \ans[6]{0.4in}{9} \quad $q_{2H}=$ \ans[6]{0.4in}{8} \quad $q_{2L}=$ \ans[6]{0.4in}{11}}
+\textbf{Payoffs:}
+\begin{itemize}
+    \item Seller Keeps: both get 0
+    \item Seller posts price $p\in\{25,50\}$:
+    \begin{itemize}
+        \item Seller: $p-v$ if A, 0 if R
+        \item Buyer: $1.5v-p$ if A, 0 if R
+    \end{itemize}
+\end{itemize}
 \vspace{-0.3in}
 \end{frame}
 
-\begin{frame}{Compare}
+\newcommand{\lp}{(}\newcommand{\rp}{)}
+\begin{frame}{Posted Price: Extensive Form}
 \centering
-\renewcommand{\arraystretch}{1.6}
-\begin{tabular}{|l|c|c|}
-\hline
- & Complete info & Incomplete info \\
-\hline
-Shell & 10.33 & \ans{0.8in}{9} \\
-Speedway (really High) & 7.33 & \ans{0.8in}{8} \\
-\hline
-\end{tabular}
+\begin{gametree}[player names={1, 2}, labels=short, scale=0.82]
+  \branch[player=0, root=w, label=90] from (0,0) to[v=1.1, h=9.0] {$v=20$\ \ $\lp\frac12\rp$; $v=40$\ \ $\lp\frac12\rp$};
+  \branch[player=1, label=180] from (w1) to[v=3.4, h=2.6] {Keep(0,0); \strut};
+  \branch[player=1, label=0] from (w2) to[v=3.4, h=2.6] {\strut; Keep(0,0)};
+  \branch[player=2, root=a, label=none] from (-1.7,-2.1) to[v=0.9, h=1.3] {A(5,5); R(0,0)};
+  \branch[player=2, root=b, label=none] from (1.7,-2.1) to {A(-15,35); R(0,0)};
+  \branch[label=none] from (w12) to[v=1.1, h=1.3] {A(30,-20); R(0,0)};
+  \branch[label=none] from (w21) to {A(10,10); R(0,0)};
+  \draw[edge] (w1) -- (a); \draw[edge] (w2) -- (b);
+  \informset[player=2] (a) -- (b);
+  \informset[player=2] (w12) -- (w21);
+  \node[above, player1, font=\footnotesize] at ($(w1)!0.55!(a)$) {$25$};
+  \node[right, player1, font=\footnotesize] at ($(w1)!0.5!(w12)$) {$50$};
+  \node[above, player1, font=\footnotesize] at ($(w2)!0.55!(b)$) {$25$};
+  \node[left, player1, font=\footnotesize] at ($(w2)!0.5!(w21)$) {$50$};
+\end{gametree}
 \bsk
 \raggedright
-\onslide<3->{Shell fears a low-cost (aggressive) rival $\Rightarrow$ Shell produces \ans[4]{0.6in}{less}\\[4pt]
-So High Speedway faces less competition $\Rightarrow$ produces \ans[4]{0.6in}{more}}
-\bsk
-\onslide<5->{\textbf{Lesson:} beliefs about your type change what others do, even when they're wrong}
+9 strategies for Seller ($v=20$ then $v=40$):\\
+$\{(K,K),(K,25),(K,50),(25,K),(25,25),(25,50),(50,K),(50,25),(50,50)\}$\\[4pt]
+4 strategies for Buyer ($p=25$ then $p=50$):\\
+$\{(A,A),(A,R),(R,A),(R,R)\}$
 \vspace{-0.3in}
 \end{frame}
 
-\begin{frame}{This Is Everywhere}
-Bayesian games: you know your own type, not theirs
-\begin{itemize}
-    \item \textbf{Auctions:} you know your value for the item, not others'
-    \item \textbf{Used cars:} the seller knows if it's a lemon
-    \item \textbf{Insurance:} you know how risky you are. The insurer doesn't
-    \item \textbf{Job interviews:} you know how good you are
-    \item \textbf{Poker:} you know your cards
-    \item \textbf{Negotiation:} you know your walk-away price
-\end{itemize}
-\bsk
-Real versions: many types, continuous types, many players, repeated play
-\begin{itemize}
-    \item Same idea: each type best-responds to beliefs about others' types
-\end{itemize}
-\vspace{-0.3in}
-\end{frame}
-
-\begin{frame}{Back to MobLab: Lemons}
+\begin{frame}{Posted Price: Strategic Form}
 \centering
-\renewcommand{\arraystretch}{1.8}
-\begin{tabular}{|l|c|}
-\hline
-\% of cars sold & \hspace{1in} \\
-\hline
-\% of buyers who lost money & \\
-\hline
-\end{tabular}
-\bsk
-\raggedright
-\textbf{Akerlof's logic:} say seller values are spread evenly from \$500 to \$5{,}000
-\begin{itemize}
-    \item At price $p$: only cars worth $\le p$ to their seller get offered
-    \item Avg.\ value to the buyer: $1.5\times\frac{500+p}{2}$. Worth paying $p$ only if $p\le$ \ans{0.5in}{\$1{,}500}
-    \item Only \ans[3]{0.4in}{22}\% of cars trade, though \textbf{every} trade would help both!
-\end{itemize}
+\begin{matrixgame}[top={AA, AR, RA, RR}, left={{(25,25)}, {(25,50)}, {(25,K)}, {(50,25)}, {(50,50)}, {(50,K)}, {(K,25)}, {(K,50)}, {(K,K)}}, player names={Seller, Buyer}, w=2.0, h=0.56, br]
+  \payoffmatrix{-5,20 & -5,20 & 0,0 & 0,0 \\
+                7.5,7.5 & 2.5,2.5 & 5,5 & 0,0 \\
+                2.5,2.5 & 2.5,2.5 & 0,0 & 0,0 \\
+                7.5,7.5 & -7.5,17.5 & 15,-10 & 0,0 \\
+                20,-5 & 0,0 & 20,-5 & 0,0 \\
+                15,-10 & 0,0 & 15,-10 & 0,0 \\
+                -7.5,17.5 & -7.5,17.5 & 0,0 & 0,0 \\
+                5,5 & 0,0 & 5,5 & 0,0 \\
+                0,0 & 0,0 & 0,0 & 0,0}
+\end{matrixgame}
 \vfill
-{\footnotesize Not in the book. Akerlof (1970, \textit{QJE}). 2001 Nobel Prize.}
+\raggedright
+\only<1>{Two types of BNE:\\
+Only low value sells: $((25,K),(A,R)$\\
+No trade: $((50,50),(R,R))$ and $((50,K),(R,R))$}
+\only<2>{Efficient trade: $((25,50),(A,A))$\\
+(Pareto dominant among outcomes with non-negative payoffs)\\[4pt]
+This is \textbf{not} a BNE. Let's see why}
 \vspace{-0.2in}
 \end{frame}
+
+\begin{frame}{Posted Price: Efficient Trade is Impossible}
+\centering
+\begin{gametree}[player names={1, 2}, labels=short, scale=0.82]
+  \branch[player=0, root=w, label=90] from (0,0) to[v=1.1, h=9.0] {$v=20$\ \ $\lp\frac12\rp$; $v=40$\ \ $\lp\frac12\rp$};
+  \branch[player=1, label=180] from (w1) to[v=3.4, h=2.6] {Keep(0,0); \strut};
+  \branch[player=1, label=0] from (w2) to[v=3.4, h=2.6] {\strut; Keep(0,0)};
+  \branch[player=2, root=a, label=none] from (-1.7,-2.1) to[v=0.9, h=1.3] {A(5,5); R(0,0)};
+  \branch[player=2, root=b, label=none] from (1.7,-2.1) to {A(-15,35); R(0,0)};
+  \branch[label=none] from (w12) to[v=1.1, h=1.3] {A(30,-20); R(0,0)};
+  \branch[label=none] from (w21) to {A(10,10); R(0,0)};
+  \draw[edge] (w1) -- (a); \draw[edge] (w2) -- (b);
+  \informset[player=2] (a) -- (b);
+  \informset[player=2] (w12) -- (w21);
+  \node[above, player1, font=\footnotesize] at ($(w1)!0.55!(a)$) {$25$};
+  \node[right, player1, font=\footnotesize] at ($(w1)!0.5!(w12)$) {$50$};
+  \node[above, player1, font=\footnotesize] at ($(w2)!0.55!(b)$) {$25$};
+  \node[left, player1, font=\footnotesize] at ($(w2)!0.5!(w21)$) {$50$};
+\end{gametree}
+\bsk
+\raggedright
+Try the efficient trade profile: $((25,50),(A,A))$. (Separating) Why isn't it a BNE/WSE?\\[4pt]
+Beliefs? \ans{2in}{$\mu_{25}=1$, $\mu_{50}=0$}\\
+Who deviates? \ans{2in}{Low-value seller charges $p=50$}
+\vspace{-0.3in}
+\end{frame}
+
+\begin{frame}{Posted Price: The Only BNE With Trade}
+\centering
+\begin{gametree}[player names={1, 2}, labels=short, scale=0.82]
+  \branch[player=0, root=w, label=90] from (0,0) to[v=1.1, h=9.0] {$v=20$\ \ $\lp\frac12\rp$; $v=40$\ \ $\lp\frac12\rp$};
+  \branch[player=1, label=180] from (w1) to[v=3.4, h=2.6] {Keep(0,0); \strut};
+  \branch[player=1, label=0] from (w2) to[v=3.4, h=2.6] {\strut; Keep(0,0)};
+  \branch[player=2, root=a, label=none] from (-1.7,-2.1) to[v=0.9, h=1.3] {A(5,5); R(0,0)};
+  \branch[player=2, root=b, label=none] from (1.7,-2.1) to {A(-15,35); R(0,0)};
+  \branch[label=none] from (w12) to[v=1.1, h=1.3] {A(30,-20); R(0,0)};
+  \branch[label=none] from (w21) to {A(10,10); R(0,0)};
+  \draw[edge] (w1) -- (a); \draw[edge] (w2) -- (b);
+  \informset[player=2] (a) -- (b);
+  \informset[player=2] (w12) -- (w21);
+  \node[above, player1, font=\footnotesize] at ($(w1)!0.55!(a)$) {$25$};
+  \node[right, player1, font=\footnotesize] at ($(w1)!0.5!(w12)$) {$50$};
+  \node[above, player1, font=\footnotesize] at ($(w2)!0.55!(b)$) {$25$};
+  \node[left, player1, font=\footnotesize] at ($(w2)!0.5!(w21)$) {$50$};
+\end{gametree}
+\bsk
+\raggedright
+Only BNE/WSE With Trade: $((25,K),(A,R))$. (Separating)\\[4pt]
+Beliefs? \ans{4in}{$\mu_{25}=1$. Need $R\succsim A$, or $0\geq\mu_{50}(-20)+(1-\mu_{50})(10)\Rightarrow$ $\mu_{50}\geq \tfrac13$}\\
+Why does $v=40$ choose $K$? \ans{3in}{Can't trade for profit b/c buyer is pessimistic}
+\vspace{-0.3in}
+\end{frame}
+
+\begin{frame}{Posted Price: Why No Trade Works}
+\centering
+\begin{gametree}[player names={1, 2}, labels=short, scale=0.82]
+  \branch[player=0, root=w, label=90] from (0,0) to[v=1.1, h=9.0] {$v=20$\ \ $\lp\frac12\rp$; $v=40$\ \ $\lp\frac12\rp$};
+  \branch[player=1, label=180] from (w1) to[v=3.4, h=2.6] {Keep(0,0); \strut};
+  \branch[player=1, label=0] from (w2) to[v=3.4, h=2.6] {\strut; Keep(0,0)};
+  \branch[player=2, root=a, label=none] from (-1.7,-2.1) to[v=0.9, h=1.3] {A(5,5); R(0,0)};
+  \branch[player=2, root=b, label=none] from (1.7,-2.1) to {A(-15,35); R(0,0)};
+  \branch[label=none] from (w12) to[v=1.1, h=1.3] {A(30,-20); R(0,0)};
+  \branch[label=none] from (w21) to {A(10,10); R(0,0)};
+  \draw[edge] (w1) -- (a); \draw[edge] (w2) -- (b);
+  \informset[player=2] (a) -- (b);
+  \informset[player=2] (w12) -- (w21);
+  \node[above, player1, font=\footnotesize] at ($(w1)!0.55!(a)$) {$25$};
+  \node[right, player1, font=\footnotesize] at ($(w1)!0.5!(w12)$) {$50$};
+  \node[above, player1, font=\footnotesize] at ($(w2)!0.55!(b)$) {$25$};
+  \node[left, player1, font=\footnotesize] at ($(w2)!0.5!(w21)$) {$50$};
+\end{gametree}
+\bsk
+\raggedright
+No Trade BNE/WSE: $((50,50),(R,R))$. (Pooling)\\[4pt]
+Beliefs? \ans{4in}{$R$ at $p=25$ is dominated action! BNE isn't WSE}\\
+Why doesn't trade happen? \ans{3in}{Neither can get the other to budge}
+\vspace{-0.3in}
+\end{frame}
+
+
+% % ==============================================================
+% % COURNOT WITH UNKNOWN COSTS
+% % ==============================================================
+
+% \begin{frame}{Shell vs.\ Speedway, Again}
+% Cournot (deck 04): Shell and Speedway choose gallons $q_1$, $q_2$. \ $P=34-Q$
+% \begin{itemize}
+%     \item Shell's cost: \$6/gallon. Common knowledge
+%     \item Speedway's cost: really \$9/gallon (High)
+%     \item But Shell thinks: High ($\tfrac13$) or a new low-cost tech, \$3 (Low, $\tfrac23$)
+%     \item Speedway knows its own cost
+% \end{itemize}
+% \bsk
+% \textbf{Benchmark}, complete info (both know $c_2=9$):
+% \begin{itemize}
+%     \item Shell: $\max_{q_1}\ (34-q_1-q_2)q_1-6q_1$ \quad Speedway: $\max_{q_2}\ (34-q_1-q_2)q_2-9q_2$
+%     \item $q_1=$ \ans{0.5in}{$\tfrac{31}{3}$} \qquad $q_2=$ \ans{0.5in}{$\tfrac{22}{3}$}
+% \end{itemize}
+% \vfill
+% {\footnotesize Bonanno \S14.2. Uses calculus, like deck 04.}
+% \vspace{-0.2in}
+% \end{frame}
+
+% \begin{frame}{Cournot BNE}
+% Strategy for Speedway: one output \textbf{per type}: $q_{2H}$ and $q_{2L}$
+% \bsk
+% \textbf{High Speedway:} $\max_{q_{2H}}\ (34-q_1-q_{2H})q_{2H}-9q_{2H} \ \Rightarrow$ \ans{1.5in}{$q_{2H}=\tfrac{25-q_1}{2}$}
+% \bsk
+% \textbf{Low Speedway:} $\max_{q_{2L}}\ (34-q_1-q_{2L})q_{2L}-3q_{2L} \ \Rightarrow$ \ans[3]{1.5in}{$q_{2L}=\tfrac{31-q_1}{2}$}
+% \bsk
+% \textbf{Shell}, who doesn't know the type:
+% $$\max_{q_1}\ \tfrac13\big[(34-q_1-q_{2H})q_1-6q_1\big]+\tfrac23\big[(34-q_1-q_{2L})q_1-6q_1\big]$$
+% $\Rightarrow$ \ans[4]{1.5in}{$q_1=14-\tfrac16q_{2H}-\tfrac13q_{2L}$}
+% \bsk
+% \onslide<5->{Solve: \ $q_1=$ \ans[6]{0.4in}{9} \quad $q_{2H}=$ \ans[6]{0.4in}{8} \quad $q_{2L}=$ \ans[6]{0.4in}{11}}
+% \vspace{-0.3in}
+% \end{frame}
+
+% \begin{frame}{Compare}
+% \centering
+% \renewcommand{\arraystretch}{1.6}
+% \begin{tabular}{|l|c|c|}
+% \hline
+%  & Complete info & Incomplete info \\
+% \hline
+% Shell & 10.33 & \ans{0.8in}{9} \\
+% Speedway (really High) & 7.33 & \ans{0.8in}{8} \\
+% \hline
+% \end{tabular}
+% \bsk
+% \raggedright
+% \onslide<3->{Shell fears a low-cost (aggressive) rival $\Rightarrow$ Shell produces \ans[4]{0.6in}{less}\\[4pt]
+% So High Speedway faces less competition $\Rightarrow$ produces \ans[4]{0.6in}{more}}
+% \bsk
+% \onslide<5->{\textbf{Lesson:} beliefs about your type change what others do, even when they're wrong}
+% \vspace{-0.3in}
+% \end{frame}
+
+% \begin{frame}{This Is Everywhere}
+% Bayesian games: you know your own type, not theirs
+% \begin{itemize}
+%     \item \textbf{Auctions:} you know your value for the item, not others'
+%     \item \textbf{Used cars:} the seller knows if it's a lemon
+%     \item \textbf{Insurance:} you know how risky you are. The insurer doesn't
+%     \item \textbf{Job interviews:} you know how good you are
+%     \item \textbf{Poker:} you know your cards
+%     \item \textbf{Negotiation:} you know your walk-away price
+% \end{itemize}
+% \bsk
+% Real versions: many types, continuous types, many players, repeated play
+% \begin{itemize}
+%     \item Same idea: each type best-responds to beliefs about others' types
+% \end{itemize}
+% \vspace{-0.3in}
+% \end{frame}
+
+% \begin{frame}{Back to MobLab: Lemons}
+% \centering
+% \renewcommand{\arraystretch}{1.8}
+% \begin{tabular}{|l|c|}
+% \hline
+% \% of cars sold & \hspace{1in} \\
+% \hline
+% \% of buyers who lost money & \\
+% \hline
+% \end{tabular}
+% \bsk
+% \raggedright
+% \textbf{Akerlof's logic:} say seller values are spread evenly from \$500 to \$5{,}000
+% \begin{itemize}
+%     \item At price $p$: only cars worth $\le p$ to their seller get offered
+%     \item Avg.\ value to the buyer: $1.5\times\frac{500+p}{2}$. Worth paying $p$ only if $p\le$ \ans{0.5in}{\$1{,}500}
+%     \item Only \ans[3]{0.4in}{22}\% of cars trade, though \textbf{every} trade would help both!
+% \end{itemize}
+% \vfill
+% {\footnotesize Not in the book. Akerlof (1970, \textit{QJE}). 2001 Nobel Prize.}
+% \vspace{-0.2in}
+% \end{frame}
 
 % ==============================================================
 % 14.3 TWO-SIDED INCOMPLETE INFORMATION
 % ==============================================================
 
 \begin{frame}[standout]
-Two-Sided Incomplete Information
+Two-Sided Incomplete Information\\[6pt]
+NOT ON THE FINAL
 \end{frame}
 
-\begin{frame}{The Gameday Permit, Again}
+\begin{frame}{First-Price Auction}
 Deck 04: Dos Hermanos and Pitabilities bid for the gameday permit
 \begin{itemize}
     \item Sealed bids. High bid wins and \textbf{pays its own bid}
@@ -568,36 +899,36 @@ Avg.\ price & \ans[3]{1in}{33.33} & \ans[3]{1in}{33.33} \\
 % Answers are in the header comment.
 % ---------------------------------------------------------------------
 
-\begin{frame}[standout]
-Let's Work One Out
-\end{frame}
+% \begin{frame}[standout]
+% Let's Work One Out
+% \end{frame}
 
-\begin{frame}{Who Brings the Grill?}
-Jordan and Casey tailgate before the game. Each chooses: \textbf{Bring} a grill or \textbf{Not}
-\begin{itemize}
-    \item If at least one grill shows up: each gets 4. Otherwise 0
-    \item Bringing costs 1 if you own a grill (\textbf{Low} type), 5 if you'd rent one (\textbf{High} type)
-    \item You know your own type. Each is Low with prob.\ $\tfrac12$, independently
-    \item Actually both are Low
-\end{itemize}
-\bsk
-\textbf{Ex:} Jordan Low brings, Casey doesn't: Jordan gets $4-1=3$, Casey gets 4
-\vfill
-{\footnotesize Choices are simultaneous.}
-\vspace{-0.2in}
-\end{frame}
+% \begin{frame}{Who Brings the Grill?}
+% Jordan and Casey tailgate before the game. Each chooses: \textbf{Bring} a grill or \textbf{Not}
+% \begin{itemize}
+%     \item If at least one grill shows up: each gets 4. Otherwise 0
+%     \item Bringing costs 1 if you own a grill (\textbf{Low} type), 5 if you'd rent one (\textbf{High} type)
+%     \item You know your own type. Each is Low with prob.\ $\tfrac12$, independently
+%     \item Actually both are Low
+% \end{itemize}
+% \bsk
+% \textbf{Ex:} Jordan Low brings, Casey doesn't: Jordan gets $4-1=3$, Casey gets 4
+% \vfill
+% {\footnotesize Choices are simultaneous.}
+% \vspace{-0.2in}
+% \end{frame}
 
-\begin{frame}{Who Brings the Grill?}
-\begin{enumerate}
-    \item Draw the knowledge-belief structure (4 states). What's the common prior? \vspace{0.3in}
-    \item How many pure strategies does each player have in the Harsanyi game? \vspace{0.2in}
-    \item Show that a High type never brings a grill \vspace{0.2in}
-    \item Find all pure BNE. Pooling or separating? \vspace{0.3in}
-    \item What happens at the true state? Is it a NE of the true game? \vspace{0.3in}
-    \item Now Pr(Low) $=0.9$. Is your BNE still a BNE? If not, find one \vspace{0.1in}
-\end{enumerate}
-\vspace{-0.3in}
-\end{frame}
+% \begin{frame}{Who Brings the Grill?}
+% \begin{enumerate}
+%     \item Draw the knowledge-belief structure (4 states). What's the common prior? \vspace{0.3in}
+%     \item How many pure strategies does each player have in the Harsanyi game? \vspace{0.2in}
+%     \item Show that a High type never brings a grill \vspace{0.2in}
+%     \item Find all pure BNE. Pooling or separating? \vspace{0.3in}
+%     \item What happens at the true state? Is it a NE of the true game? \vspace{0.3in}
+%     \item Now Pr(Low) $=0.9$. Is your BNE still a BNE? If not, find one \vspace{0.1in}
+% \end{enumerate}
+% \vspace{-0.3in}
+% \end{frame}
 
 \begin{frame}{What Have We Learned, Charlie Brown?}
 \begin{itemize}
