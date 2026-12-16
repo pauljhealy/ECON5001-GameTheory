@@ -1,0 +1,7 @@
+\documentclass[10pt,t,aspectratio=1610]{beamer}
+\usepackage{amsmath,amssymb,tikz}
+\usepackage{xgames}
+\newcommand{\bsk}{\par\bigskip}
+\newcommand{\smg}[2][]{\vcenter{\hbox{\begin{matrixgame}[top={L, R}, left={TT, TB, BT, BB}, players=false, w=1.05, #1]
+  \payoffmatrix{#2}
+\end{matrixgame}}}}

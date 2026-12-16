@@ -1,0 +1,12 @@
+\documentclass{beamer}
+\usepackage{tikz}\usepackage{xgames}
+\begin{document}
+\begin{frame}
+\begin{matrixgame}[top={F, Y}, left={F$\cdot$, F$\cdot$, Y$\cdot$, Y$\cdot$}, players=false, br]
+\payoffmatrix{-0.33,0.33 & 1,0 \\ 0.33,0.33 & 0.33,0 \\ -0.67,1 & 0.67,0 \\ 0,1 & 0,0}
+\end{matrixgame}
+\begin{matrixgame}[top={F, Y}, left={FF, FY, YF, YY}, players=false]
+\payoffmatrix{-\frac13,\underline{\frac13} & \underline{1},0 \\ \underline{\frac13},\underline{\frac13} & \frac13,0 \\ -\frac23,\underline{1} & \frac23,0 \\ 0,\underline{1} & 0,0}
+\end{matrixgame}
+\end{frame}
+\end{document}
